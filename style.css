@@ -443,6 +443,25 @@ body {
   filter: grayscale(0%);
 }
 
+.card-preview {
+  width: 100%;
+  overflow: hidden;
+  border: var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.card-preview img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.card-preview:hover img {
+  transform: scale(1.02);
+}
 
 @media (max-width: 768px) {
   .projects-grid {
@@ -466,4 +485,6 @@ body {
   .hero {
     padding-top: 8rem;
   }
+
+  
 }
