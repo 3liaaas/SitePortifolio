@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELIAS — Visual Artist & Designer</title>
+
+<script>
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+
+  } catch (e) {}
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <!-- CABEÇALHO ESTILO REVISTA -->
+  <header class="top-bar">
+    <span class="logo">Liax_00// 2026</span>
+    <nav class="menu">
+      <a href="#comics">QUADRINHOS</a>
+      <a href="#arte">DIREÇÃO DE ARTE</a>
+      <a href="#sound">BEATS & AUDIO</a>
+      <a href="#about">SOBRE</a>
+    </nav>
+
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema claro/escuro">
+     <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+
+    </button>
+  </header>
+
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="imgHero/untitledblend1920x1080.png">
+      <source src="videoHero/untitledblend.mp4" type="video/mp4">
+
+    </video>
+
+    <div class="hero-tag">VISUAL ART • STORYTELLING • DESIGN</div>
+    <h1 class="giant-title">
+      DESENHO.<br>
+      NARRATIVA.<br>
+      IDENTIDADE.
+    </h1>
+    <p class="hero-sub">
+      Portfólio selecionado de quadrinhos digitais, direção de arte para eventos e experimentação sonora.
+    </p>
+  </section>
+
+ 
+  <div class="marquee">
+  <div class="marquee-content">
+    <span>ILLUSTRATION ✦ COMICS ✦ BRAND IDENTITY ✦ SOUND ✦ VISUAL DESIGN ✦</span>
+    <span>ILLUSTRATION ✦ COMICS ✦ BRAND IDENTITY ✦ SOUND ✦ VISUAL DESIGN ✦</span>
+  </div>
+  <div class="marquee-content" aria-hidden="true">
+    <span>ILLUSTRATION ✦ COMICS ✦ BRAND IDENTITY ✦ SOUND ✦ VISUAL DESIGN ✦</span>
+    <span>ILLUSTRATION ✦ COMICS ✦ BRAND IDENTITY ✦ SOUND ✦ VISUAL DESIGN ✦</span>
+  </div>
+</div>
+
+  <main class="projects-grid">
+
+    <article id="comics" class="card card-large" style="--card-bg: url('imgHero/soundwave600x800.jpg')">
+      <div class="card-header">
+        <span>01 / SEQUENTIAL ART</span>
+        <span>2020 — 2024</span>
+      </div>
+      <div class="card-preview">
+        <div class="placeholder-art">INSERIR CAPA / PÁGINA DOS ONE-SHOTS</div>
+      </div>
+      <h2>3 ONE-SHOTS & CURTA DE 3 PÁGINAS</h2>
+      <p>Narrativa visual independente, criação de personagens, roteiro e arte-final digital.</p>
+      <a href="#" class="btn-poster">VER PÁGINAS →</a>
+    </article>
+
+   <article id="arte" class="card card-wide" style="--card-bg: url('imgHero/sulphurlight600x800.jpg')">
+      <div class="card-header">
+        <span>02 / DIREÇÃO DE ARTE</span>
+        <span>COMUNIDADE</span>
+      </div>
+      <div class="card-preview">
+        <div class="placeholder-art">GRID INSTAGRAM JOVENS</div>
+      </div>
+      <h2>COMUNICAÇÃO VISUAL & CAMPANHAS</h2>
+      <p>Série de peças gráficas e edição visual criadas no Photoshop e Affinity.</p>
+      <a href="#" class="btn-poster">VER GALERIA →</a>
+    </article>
+
+    <article id="sound" class="card card-wide" style="--card-bg: url('imgHero/cobaltpearl600x800.jpg')">
+      <div class="card-header">
+        <span>03 / SOUND & PRODUCTION</span>
+        <span>MIXAGEM</span>
+      </div>
+      <h2>BEATS AUTORAIS & PRODUÇÃO MUSICAL</h2>
+      <p>Exploração sonora, teclado e mixagem independente — trilha criativa para projetos visuais.</p>
+    
+      <audio controls class="audio-player">
+        <source src="seu-beat.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+      </audio>
+    </article>
+
+  </main>
+
+  <footer id="about" class="footer">
+    <div class="footer-big">VAMOS CRIAR ALGO JUNTO.</div>
+    <div class="footer-links">
+      <span>SÃO PAULO, BR</span>
+      <a href="mailto:seuemail@exemplo.com">EMAIL</a>
+      <a href="#">INSTAGRAM</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#theme-toggle')) return;
+
+      const root = document.documentElement;
+      const current = root.dataset.theme ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const next = current === 'dark' ? 'light' : 'dark';
+
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (err) {}
+    });
+  </script>
+
+
+</body>
+</html>
