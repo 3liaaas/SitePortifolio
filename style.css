@@ -89,7 +89,7 @@ body {
 
   z-index: 10;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .top-actions {
@@ -186,7 +186,7 @@ body {
 }
 
 .giant-title {
-  font-size: clamp(3.5rem, 11vw, 9.5rem); 
+  font-size: clamp(1.8rem, 10vw, 9.5rem);
   line-height: 0.92;
   font-weight: 900;
   letter-spacing: -0.04em;
@@ -421,10 +421,15 @@ body {
   object-fit: contain;
 }
 
-.tool span {
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-align: center;
+.tool i,
+.tool img {
+  filter: none;
+  transition: transform 0.3s ease;
+}
+
+.tool:hover i,
+.tool:hover img {
+  transform: scale(1.1);
 }
 
 .tool:hover {
@@ -432,16 +437,12 @@ body {
   background-color: var(--surface-hover);
 }
 
-.tool i,
-.tool img {
-  filter: grayscale(100%);
-  transition: filter 0.3s ease;
+.tool span {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-align: center;
 }
 
-.tool:hover i,
-.tool:hover img {
-  filter: grayscale(0%);
-}
 
 .card-preview {
   width: 100%;
@@ -461,6 +462,17 @@ body {
 
 .card-preview:hover img {
   transform: scale(1.02);
+}
+
+#about p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  max-width: 850px;
+}
+
+#about h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 1.5rem;
 }
 
 @media (max-width: 768px) {
@@ -483,8 +495,22 @@ body {
   }
 
   .hero {
-    padding-top: 8rem;
-  }
+  padding: 8rem 1rem 3rem;
+}
+
+.hero .giant-title {
+  font-size: 10vw;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.hero-sub {
+  font-size: 1rem;
+}
+
+#about p {
+  font-size: 1.05rem;
+}
 
   
 }
