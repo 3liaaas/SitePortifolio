@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ELIAS — Visual Artist & Designer</title>
 
+<!--script para salvar a escolha do tema-->
 <script>
   try {
     const saved = localStorage.getItem('theme');
@@ -14,12 +15,12 @@
 </script>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 <link rel="stylesheet" href="style.css">
 
 </head>
 <body>
 
-  <!-- CABEÇALHO ESTILO REVISTA -->
   <header class="top-bar">
     <span class="logo">Liax_00// 2026</span>
     <nav class="menu">
@@ -43,14 +44,132 @@
 
     <div class="hero-tag">VISUAL ART • STORYTELLING • DESIGN</div>
     <h1 class="giant-title">
-      DESENHO.<br>
-      NARRATIVA.<br>
-      IDENTIDADE.
+      CRIATIVIDADE.<br>
+      CURIOSIDADE.<br>
+      NOVAS <br>
+      EXPERIÊNCIAS.
     </h1>
     <p class="hero-sub">
       Portfólio selecionado de quadrinhos digitais, direção de arte para eventos e experimentação sonora.
     </p>
   </section>
+
+  <article id="about" class="card card-wide" style="--card-bg: url('imgHero/gradientlab001.jpg')">
+    <h2 class="giant-title">sobre mim</h2>
+
+    <p>Olá, seja bem-vindo(a) ao meu portfólio!</p>
+
+    <p>Sou Elias Araújo Rodrigues, tenho 22 anos e atualmente curso Análise e Desenvolvimento de Sistemas.
+    Possuo certificação em HTML e CSS e estou aprimorando meus conhecimentos em
+    inglês.</p>
+
+    <p>Minha trajetória criativa transita entre tecnologia, design, ilustração e produção audiovisual. Ao longo dos anos, 
+    desenvolvi interesse por identidade visual, narrativas gráficas e experimentação sonora.,</p>
+
+    <p>
+      Este portfólio foi desenvolvido do zero como uma forma de aplicar
+      meus conhecimentos em desenvolvimento web e reunir meus projetos autorais,
+      experiências e habilidades criativas.
+    </p>
+
+    <p>
+      Abaixo, apresento as principais 
+      ferramentas e tecnologias com as quais tenho familiaridade.
+    </p>
+
+    <div class="tools-container">
+
+  <h3>01 / DESIGN & ILUSTRAÇÃO</h3>
+
+  <div class="tools-grid">
+
+    <div class="tool">
+      <i class="devicon-photoshop-plain"></i>
+      <span>Photoshop</span>
+    </div>
+
+    <div class="tool">
+      <img src="icons/affinitystudioicon.svg" alt="">
+      <span>Affinity</span>
+    </div>
+
+    <div class="tool">
+      <i class="devicon-canva-original"></i>
+      <span>Canva</span>
+    </div>
+
+  </div>
+
+  <h3>02 / PRODUÇÃO AUDIOVISUAL</h3>
+
+  <div class="tools-grid">
+
+    <div class="tool" aria-hidden="true">
+      <img src="icons/flstudio1956.svg" alt="">
+      <span>FL Studio</span>
+    </div>
+
+    <div class="tool" aria-hidden="true">
+      <i class="devicon-premierepro-plain"></i>
+      <span>Premiere Pro</span>
+    </div>
+
+    <div class="tool" aria-hidden="true">
+      <i class="devicon-aftereffects-plain"></i>
+      <span>After Effects</span>
+    </div>
+
+  </div>
+
+  <h3>03 / DESENVOLVIMENTO WEB</h3>
+
+  <div class="tools-grid">
+
+    <div class="tool" aria-hidden="true">
+      <i class="devicon-html5-plain colored"></i>
+      <span>HTML5</span>
+    </div>
+
+    <div class="tool" aria-hidden="true">
+      <i class="devicon-css3-plain colored"></i>
+      <span>CSS3</span>
+    </div>
+
+    <div class="tool" aria-hidden="true">
+      <i class="devicon-java-plain colored"></i>
+      <span>Java</span>
+
+    </div>
+
+    <div class="tool" aria-hidden="true">
+      <i class="devicon-vscode-plain colored"></i>
+      <span>VS Code</span>
+    </div>
+
+    <div class="tool" aria-hidden="true">
+      <i class="devicon-github-original"></i>
+      <span>GitHub</span>
+    </div>
+
+    <div class="tool" aria-hidden="true">
+      <i class="devicon-linux-plain"></i>
+      <span>Linux</span>
+    </div>
+
+    <div class="tool" aria-hidden="true">
+      <i class="devicon-intellij-plain"></i>
+      <span>Intellij IDEA</span>
+    </div>
+
+    <div class="tool" aria-hidden="true">
+      <i class="devicon-mysql-plain-wordmark"></i>
+      <span>MySQL</span>
+    </div>
+  </div>
+
+</div>
+
+  </article>
 
  
   <div class="marquee">
@@ -108,15 +227,16 @@
 
   </main>
 
-  <footer id="about" class="footer">
-    <div class="footer-big">VAMOS CRIAR ALGO JUNTO.</div>
+  <footer id="contact" class="footer">
+    <div class="footer-big">VAMOS CRIAR ALGO JUNTOS.</div>
     <div class="footer-links">
-      <span>SÃO PAULO, BR</span>
-      <a href="mailto:seuemail@exemplo.com">EMAIL</a>
-      <a href="#">INSTAGRAM</a>
+      <span>SÃO PAULO, BRASIL</span>
+      <a href="mailto:contato.elias021021@gmail.com">EMAIL</a>
+      <a href="https://www.linkedin.com/in/elias-araujo-rodrigues-6687ba355/">LINKEDIN</a>
     </div>
   </footer>
 
+  <!--Script para alternar entre modo escuro e claro-->
   <script>
     document.addEventListener('click', (e) => {
       if (!e.target.closest('#theme-toggle')) return;
