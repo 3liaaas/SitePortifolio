@@ -477,6 +477,29 @@ body {
   margin-bottom: 1.5rem;
 }
 
+/* Visualizador de áudio no fundo da seção #sound */
+#audio-visualizer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Fica acima do ::before/::after do card, mas atrás do texto e players */
+  pointer-events: none;
+  opacity: 0.85; /* Bem nítido no fundo, sem apagar a leitura */
+}
+
+/* Deixa o overlay do card #sound um pouco mais suave no hover para não esconder as ondas */
+#sound:hover::after {
+  background: color-mix(in srgb, var(--surface-hover) 45%, transparent);
+}
+
+/* Respeita usuários que preferem redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  #audio-visualizer {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .projects-grid {
     grid-template-columns: 1fr;

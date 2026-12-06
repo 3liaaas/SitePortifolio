@@ -15,6 +15,97 @@
   } catch (e) {}
 </script>
 
+<script>
+  (() => {
+    const soundSection = document.getElementById('sound');
+    const canvas = document.getElementById('audio-visualizer');
+    const ctx = canvas.getContext('2d');
+    const audioElements = soundSection.querySelectorAll('.audio-player');
+
+    let audioCtx = null;
+    let analyser = null;
+    let dataArray = null;
+    const connectedAudios = new WeakSet();
+
+    // Ajusta a resolução interna do canvas ao tamanho real do card
+    function resizeCanvas() {
+      const rect = soundSection.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Inicializa o AudioContext após interação do usuário (exigência dos navegadores)
+    function initAudioGraph() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256; // Gera 128 barras de frequência
+        analyser.smoothingTimeConstant = 0.82;
+        analyser.connect(audioCtx.destination);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+      }
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      // Conecta cada <audio> ao mesmo AnalyserNode (permite tocar 1 ou os 5 juntos)
+      audioElements.forEach((audio) => {
+        if (!connectedAudios.has(audio)) {
+          const source = audioCtx.createMediaElementSource(audio);
+          source.connect(analyser);
+          connectedAudios.add(audio);
+        }
+      });
+    }
+
+    audioElements.forEach((audio) => {
+      audio.addEventListener('play', initAudioGraph);
+    });
+
+    function draw() {
+      requestAnimationFrame(draw);
+
+      const width = soundSection.clientWidth;
+      const height = soundSection.clientHeight;
+      ctx.clearRect(0, 0, width, height);
+
+      if (!analyser || !dataArray) return;
+
+      analyser.getByteFrequencyData(dataArray);
+
+      // Pega a cor --accent (#ff3b00) definida no seu CSS
+      const accentColor = getComputedStyle(document.documentElement)
+        .getPropertyValue('--accent').trim() || '#ff3b00';
+
+      // Usa cerca de 75% do espectro (onde está a maior energia musical)
+      const usefulBins = Math.floor(dataArray.length * 0.75);
+      const gap = 4;
+      const barWidth = (width / usefulBins) - gap;
+
+      for (let i = 0; i < usefulBins; i++) {
+        const value = dataArray[i];
+        const percent = value / 255;
+        const barHeight = percent * (height * 0.85);
+
+        const x = i * (barWidth + gap);
+        const y = height - barHeight;
+
+        ctx.fillStyle = accentColor;
+        ctx.fillRect(x, y, Math.max(barWidth, 2), barHeight);
+      }
+    }
+
+    draw();
+  })();
+</script>
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
@@ -285,8 +376,8 @@
 
     <article id="sound" class="card card-wide" style="--card-bg: url('imgHero/cobaltpearl600x800.jpg')">
       
-      
-      
+      <canvas id="audio-visualizer" aria-hidden="true"></canvas>
+
       <div class="card-header">
         <span>03 / SOUND & PRODUCTION</span>
         <span>PRODUÇÃO MUSICAL</span>
@@ -359,6 +450,97 @@
     loop: false,
     zoomable: true
   });
+</script>
+
+<script>
+  (() => {
+    const soundSection = document.getElementById('sound');
+    const canvas = document.getElementById('audio-visualizer');
+    const ctx = canvas.getContext('2d');
+    const audioElements = soundSection.querySelectorAll('.audio-player');
+
+    let audioCtx = null;
+    let analyser = null;
+    let dataArray = null;
+    const connectedAudios = new WeakSet();
+
+    // Ajusta a resolução interna do canvas ao tamanho real do card
+    function resizeCanvas() {
+      const rect = soundSection.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Inicializa o AudioContext após interação do usuário (exigência dos navegadores)
+    function initAudioGraph() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256; // Gera 128 barras de frequência
+        analyser.smoothingTimeConstant = 0.82;
+        analyser.connect(audioCtx.destination);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+      }
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      // Conecta cada <audio> ao mesmo AnalyserNode (permite tocar 1 ou os 5 juntos)
+      audioElements.forEach((audio) => {
+        if (!connectedAudios.has(audio)) {
+          const source = audioCtx.createMediaElementSource(audio);
+          source.connect(analyser);
+          connectedAudios.add(audio);
+        }
+      });
+    }
+
+    audioElements.forEach((audio) => {
+      audio.addEventListener('play', initAudioGraph);
+    });
+
+    function draw() {
+      requestAnimationFrame(draw);
+
+      const width = soundSection.clientWidth;
+      const height = soundSection.clientHeight;
+      ctx.clearRect(0, 0, width, height);
+
+      if (!analyser || !dataArray) return;
+
+      analyser.getByteFrequencyData(dataArray);
+
+      // Pega a cor --accent (#ff3b00) definida no seu CSS
+      const accentColor = getComputedStyle(document.documentElement)
+        .getPropertyValue('--accent').trim() || '#ff3b00';
+
+      // Usa cerca de 75% do espectro (onde está a maior energia musical)
+      const usefulBins = Math.floor(dataArray.length * 0.75);
+      const gap = 4;
+      const barWidth = (width / usefulBins) - gap;
+
+      for (let i = 0; i < usefulBins; i++) {
+        const value = dataArray[i];
+        const percent = value / 255;
+        const barHeight = percent * (height * 0.85);
+
+        const x = i * (barWidth + gap);
+        const y = height - barHeight;
+
+        ctx.fillStyle = accentColor;
+        ctx.fillRect(x, y, Math.max(barWidth, 2), barHeight);
+      }
+    }
+
+    draw();
+  })();
 </script>
 
 
