@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="arcfavicon/favicon.ico" type="image/x-icon">
   <title>ELIAS — Visual Artist & Designer</title>
+  <meta name="description" content="Portfólio de Elias Araújo Rodrigues (Liax_00): quadrinhos digitais, direção de arte e branding, e beats autorais. São Paulo, Brasil.">
+
+  <!-- Pré-visualização do link (WhatsApp, LinkedIn, Discord...).
+       Se mudar o nome do repositório, atualize og:url e og:image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="ELIAS — Visual Artist & Designer">
+  <meta property="og:description" content="Quadrinhos digitais, direção de arte e branding, e beats autorais.">
+  <meta property="og:url" content="https://3liaaas.github.io/SitePortifolio/">
+  <meta property="og:image" content="https://3liaaas.github.io/SitePortifolio/imgHero/untitledblend1920x1080.png">
+  <meta name="twitter:card" content="summary_large_image">
 
 <!--script para salvar a escolha do tema-->
 <script>
@@ -13,97 +24,6 @@
     if (saved) document.documentElement.dataset.theme = saved;
 
   } catch (e) {}
-</script>
-
-<script>
-  (() => {
-    const soundSection = document.getElementById('sound');
-    const canvas = document.getElementById('audio-visualizer');
-    const ctx = canvas.getContext('2d');
-    const audioElements = soundSection.querySelectorAll('.audio-player');
-
-    let audioCtx = null;
-    let analyser = null;
-    let dataArray = null;
-    const connectedAudios = new WeakSet();
-
-    // Ajusta a resolução interna do canvas ao tamanho real do card
-    function resizeCanvas() {
-      const rect = soundSection.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    // Inicializa o AudioContext após interação do usuário (exigência dos navegadores)
-    function initAudioGraph() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256; // Gera 128 barras de frequência
-        analyser.smoothingTimeConstant = 0.82;
-        analyser.connect(audioCtx.destination);
-        dataArray = new Uint8Array(analyser.frequencyBinCount);
-      }
-
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-
-      // Conecta cada <audio> ao mesmo AnalyserNode (permite tocar 1 ou os 5 juntos)
-      audioElements.forEach((audio) => {
-        if (!connectedAudios.has(audio)) {
-          const source = audioCtx.createMediaElementSource(audio);
-          source.connect(analyser);
-          connectedAudios.add(audio);
-        }
-      });
-    }
-
-    audioElements.forEach((audio) => {
-      audio.addEventListener('play', initAudioGraph);
-    });
-
-    function draw() {
-      requestAnimationFrame(draw);
-
-      const width = soundSection.clientWidth;
-      const height = soundSection.clientHeight;
-      ctx.clearRect(0, 0, width, height);
-
-      if (!analyser || !dataArray) return;
-
-      analyser.getByteFrequencyData(dataArray);
-
-      // Pega a cor --accent (#ff3b00) definida no seu CSS
-      const accentColor = getComputedStyle(document.documentElement)
-        .getPropertyValue('--accent').trim() || '#ff3b00';
-
-      // Usa cerca de 75% do espectro (onde está a maior energia musical)
-      const usefulBins = Math.floor(dataArray.length * 0.75);
-      const gap = 4;
-      const barWidth = (width / usefulBins) - gap;
-
-      for (let i = 0; i < usefulBins; i++) {
-        const value = dataArray[i];
-        const percent = value / 255;
-        const barHeight = percent * (height * 0.85);
-
-        const x = i * (barWidth + gap);
-        const y = height - barHeight;
-
-        ctx.fillStyle = accentColor;
-        ctx.fillRect(x, y, Math.max(barWidth, 2), barHeight);
-      }
-    }
-
-    draw();
-  })();
 </script>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -116,17 +36,22 @@
 
   <header class="top-bar">
     <span class="logo">Liax_00// 2026</span>
-    <nav class="menu">
+    <nav class="menu" id="menu" aria-label="Seções do site">
       <a href="#comics">QUADRINHOS</a>
       <a href="#arte">DIREÇÃO DE ARTE</a>
       <a href="#sound">BEATS & AUDIO</a>
       <a href="#about">SOBRE</a>
     </nav>
 
-    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema claro/escuro">
-     <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+    <div class="top-actions">
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema claro/escuro">
+        <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+      </button>
 
-    </button>
+      <button id="menu-toggle" class="theme-btn menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
   </header>
 
   <section class="hero">
@@ -157,7 +82,7 @@
     inglês.</p>
 
     <p>Minha trajetória criativa transita entre tecnologia, design, ilustração e produção audiovisual. Ao longo dos anos, 
-    desenvolvi interesse por identidade visual, narrativas gráficas e experimentação sonora.,</p>
+    desenvolvi interesse por identidade visual, narrativas gráficas e experimentação sonora.</p>
 
     <p>
       Este portfólio foi desenvolvido do zero como uma forma de aplicar
@@ -214,7 +139,7 @@
 
   </div>
 
-  <h3>03 / DESENVOLVIMENTO WEB</h3>
+  <h3>03 / DESENVOLVIMENTO &amp; SISTEMAS</h3>
 
   <div class="tools-grid">
 
@@ -288,10 +213,10 @@
 
   <div class="card-preview">
   <img src="galeriaartes/imagemdesignportifoliosite.jpg"
-       alt="Capa de direção de arte">
+       alt="Capa de um dos quadrinhos">
 </div>
 
-  <h2>MANGÁS E HQ'S</h2>
+  <h2>MANGÁS E HQS</h2>
 
   <p>
     Narrativa visual independente, criação de personagens,
@@ -348,11 +273,11 @@
 
       <div class="card-preview">
       <img src="galeriaartes/LampFeetConcept.jpg"
-       alt="Capa dos quadrinhos">
+       alt="Conceito de direção de arte e branding">
       </div>
 
       <h2>COMUNICAÇÃO VISUAL & CAMPANHAS</h2>
-      <p>Imagens protótipas para simular eventos e branding para igrejas.</p>
+      <p>Peças-protótipo que simulam eventos e branding para igrejas.</p>
 
       <a href="galeriaartes/lamp01landscape.jpg"
         class="btn-poster glightbox"
@@ -384,7 +309,7 @@
       </div>
 
       <h2>BEATS AUTORAIS & PRODUÇÃO MUSICAL</h2>
-      <p>Exploração de música e sons, voltados a explorar o mundo do aúdio e 
+      <p>Exploração de música e sons, voltados a explorar o mundo do áudio e 
         criação de batidas e trilhas sonoras.</p>
 
 
@@ -440,6 +365,32 @@
       root.dataset.theme = next;
       try { localStorage.setItem('theme', next); } catch (err) {}
     });
+  </script>
+
+  <!--Script do menu no celular-->
+  <script>
+    (() => {
+      const bar = document.querySelector('.top-bar');
+      const btn = document.getElementById('menu-toggle');
+      const menu = document.getElementById('menu');
+      if (!bar || !btn || !menu) return;
+      const icon = btn.querySelector('i');
+
+      function setOpen(open) {
+        bar.classList.toggle('menu-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+      }
+
+      btn.addEventListener('click', () => setOpen(!bar.classList.contains('menu-open')));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('click', (e) => { if (!bar.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+      window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
+        if (e.matches) setOpen(false);
+      });
+    })();
   </script>
 
   <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
