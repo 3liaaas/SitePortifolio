@@ -226,7 +226,7 @@ body::before {
 
 .giant-title {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(1.5rem, 6.8vw, 8.5rem);
+  font-size: clamp(2.1rem, 8.2vw, 8.5rem);
   line-height: 0.94;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -596,6 +596,10 @@ body::before {
 .card h2,
 .card p {
   text-shadow: 0 2px 14px color-mix(in srgb, var(--bg) 85%, transparent);
+}
+
+.accent-text {
+  color: var(--accent);
 }
 
 /* RESPONSIVO MOBILE */
