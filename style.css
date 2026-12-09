@@ -226,7 +226,7 @@ body::before {
 
 .giant-title {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(1.75rem, 7.2vw, 8.5rem);
+  font-size: clamp(1.5rem, 6.8vw, 8.5rem);
   line-height: 0.94;
   font-weight: 800;
   letter-spacing: -0.04em;
