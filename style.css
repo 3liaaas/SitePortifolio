@@ -304,11 +304,11 @@ body::before {
 .card::before {
   content: "";
   position: absolute;
-  inset: -2rem;
+  inset: -1rem;
   background-image: var(--card-bg, none);
   background-size: cover;
   background-position: center;
-  filter: blur(28px) saturate(1.2);
+  filter: blur(10px) saturate(1.2);
   opacity: 0.35;
   z-index: -2;
   transition: opacity 0.6s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
@@ -316,6 +316,7 @@ body::before {
 
 .card:hover::before {
   opacity: 0.55;
+  filter: blur(6px) contrast(1.15) saturate(1.2);
   transform: scale(1.05);
 }
 
@@ -323,7 +324,13 @@ body::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--bg) 76%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 42%, transparent) 100%
+  );
+  z-index: -1;
+  transition: opacity 0.4s var(--ease-out-expo);
   z-index: -1;
 }
 
@@ -584,6 +591,11 @@ body::before {
   }
   .hero-video, #audio-visualizer { display: none; }
   .marquee-content { animation: none; }
+}
+
+.card h2,
+.card p {
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--bg) 85%, transparent);
 }
 
 /* RESPONSIVO MOBILE */
