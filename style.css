@@ -652,6 +652,22 @@ body::before {
   transform: translate(-2px, -2px) !important;
 }
 
+.gslide-desc a,
+.glightbox-clean .gslide-desc a {
+  display: inline-block !important;
+  margin-top: 0.9rem !important;
+  padding: 0.65rem 1.25rem !important;
+  background-color: var(--accent) !important;
+  color: #070708 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  text-decoration: none !important;
+  border: 2px solid #f2efe9 !important;
+  box-shadow: 4px 4px 0px #f2efe9 !important;
+}
+
 /* RESPONSIVO MOBILE */
 @media (max-width: 768px) {
   .projects-grid {
