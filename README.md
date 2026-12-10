@@ -1,6 +1,6 @@
 # LIAx_00 — Portfólio Criativo
 
-> Criatividade. Curiosidade. Novas experiências.
+> CRIAR. EXPLORAR. IMPACTAR.
 
 Portfólio pessoal desenvolvido para reunir meus projetos autorais, experiências criativas e conhecimentos em tecnologia. O projeto explora a conexão entre design, ilustração, narrativa visual e produção musical.
 
