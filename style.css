@@ -13,7 +13,7 @@
   --border-width: 2px;
   --border: var(--border-width) solid rgba(242, 239, 233, 0.22);
   --border-hard: var(--border-width) solid var(--ink);
-  --glass: rgba(7, 7, 8, 0.72);
+  --glass: rgba(7, 7, 8, 0.35);
   --surface-hover: #121215;
   --surface-art: #16161a;
   --footer-bg: #030304;
@@ -30,7 +30,7 @@
   --accent: #ff3b00;
   --border: var(--border-width) solid #0d0d0f;
   --border-hard: var(--border-width) solid #0d0d0f;
-  --glass: rgba(244, 242, 236, 0.75);
+  --glass: rgba(244, 242, 236, 0.38);
   --surface-hover: #eae5d9;
   --surface-art: #dcd7cb;
   --footer-bg: #0d0d0f;
