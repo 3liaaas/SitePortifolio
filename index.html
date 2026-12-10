@@ -234,10 +234,8 @@
     <a href="galeriaartes/capaaikocover3.jpg"
        class="btn-poster btn-secondary glightbox"
        data-gallery="hqs-publicadas"
-       data-glightbox="title: Perfect Black; description: <p>
-       </p>
-       <br>
-       <a href='https://fliptru.com.br/comic/perfect-black' target='_blank' rel='noopener' class='glightbox-btn'>LER NA PLATAFORMA ↗</a>">
+       data-link="https://fliptru.com.br/comic/perfect-black"
+       data-glightbox="title: Perfect Black; description: Clique na capa para ler na Fliptru ↗">
       CONFIRA MINHAS HQS →
     </a>
   </div>
@@ -275,28 +273,23 @@
   <a href="galeriaartes/feecapa600x10xx.png"
      class="glightbox"
      data-gallery="hqs-publicadas"
-     data-glightbox="title: Fé - One Shot; description: <p>
-     </p>
-     <br>
-     <a href='https://fliptru.com.br/comic/fe' target='_blank' rel='noopener' class='glightbox-btn'>LER NA PLATAFORMA ↗</a>">
-  </a>
+     data-link="https://fliptru.com.br/comic/fe"
+     data-glightbox="title: Fé — One Shot; description: Clique na capa para ler na Fliptru ↗">
+    </a>
+
 
   <a href="galeriaartes/sanguedecriacapa.jpg"
      class="glightbox"
      data-gallery="hqs-publicadas"
-     data-glightbox="title: Sangue de Cria; description: <p>
-     </p>
-     <br>
-     <a href='https://fliptru.com.br/comic/sangue-de-cria' target='_blank' rel='noopener' class='glightbox-btn'>LER NA PLATAFORMA ↗</a>">
+     data-link="https://fliptru.com.br/comic/sangue-de-cria"
+     data-glightbox="title: Sangue de Cria — One Shot; description: Clique na capa para ler na Fliptru ↗"></a>
   </a>
 
   <a href="galeriaartes/capa.jpg"
      class="glightbox"
      data-gallery="hqs-publicadas"
-     data-glightbox="title: Sangue de Cria; description: <p>
-     </p>
-     <br>
-     <a href='https://fliptru.com.br/comic/a-casa-dos-pecados' target='_blank' rel='noopener' class='glightbox-btn'>LER NA PLATAFORMA ↗</a>">
+     data-link="https://fliptru.com.br/comic/a-casa-dos-pecados"
+     data-glightbox="title: Casa dos Pecados — One Shot; description: Clique na capa para ler na Fliptru ↗"></a>
   </a>
 </div>
 
@@ -436,7 +429,19 @@
   const lightbox = GLightbox({
     touchNavigation: true,
     loop: false,
-    zoomable: true
+    zoomable: false
+  });
+
+  lightbox.on('slide_after_load', (data) => {
+    const { slideNode, trigger } = data;
+    const url = trigger?.dataset?.link;
+    const img = slideNode.querySelector('.gslide-image img');
+
+    if (img && url) {
+      img.style.cursor = 'pointer';
+      img.title = 'Clique para abrir o quadrinho';
+      img.onclick = () => window.open(url, '_blank', 'noopener');
+    }
   });
 </script>
 
