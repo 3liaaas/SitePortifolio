@@ -51,7 +51,7 @@ body {
   color: var(--ink);
   font-family: 'Space Grotesk', sans-serif;
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.4s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
 }
 
@@ -747,4 +747,13 @@ html { scroll-padding-top: 90px; }
   .code-card { border-right: none; border-bottom: var(--border); }
   .code-card:last-child { border-bottom: none; }
   .code-section .card-header, .code-section .giant-title { padding: 0 1.25rem; }
+}
+
+html { overflow-x: clip; }
+.footer { overflow: hidden; }
+.footer-big { overflow-wrap: anywhere; }
+@media (max-width: 768px) {
+  .hero .giant-title { font-size: calc((100vw - 2.5rem) / 10.6); }
+  .footer { padding: 4rem 1.25rem 2rem; }
+  .footer-big { font-size: calc((100vw - 2.5rem) / 9.8); }
 }
