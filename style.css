@@ -73,7 +73,7 @@ body::before {
   align-items: center;
   padding: 0.5rem 0.6rem 0.5rem 1.5rem;
   border: var(--border-hard);
-  border-radius: 999px;
+  border-radius: 0;
   position: fixed;
   top: 1.2rem;
   left: 1.5rem;
@@ -83,7 +83,7 @@ body::before {
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.05em;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 5px 5px 0 var(--accent);
 }
 
 .top-bar::before {
@@ -92,9 +92,7 @@ body::before {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: var(--bg);
 }
 
 .logo {
@@ -304,20 +302,19 @@ body::before {
 .card::before {
   content: "";
   position: absolute;
-  inset: -1rem;
+  inset: 0;
   background-image: var(--card-bg, none);
   background-size: cover;
   background-position: center;
-  filter: blur(10px) saturate(1.2);
-  opacity: 0.35;
+  filter: grayscale(1) contrast(1.15);
+  opacity: 0.2;
   z-index: -2;
-  transition: opacity 0.6s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+  transition: opacity 0.5s var(--ease-out-expo), filter 0.5s var(--ease-out-expo);
 }
 
 .card:hover::before {
-  opacity: 0.55;
-  filter: blur(6px) contrast(1.15) saturate(1.2);
-  transform: scale(1.05);
+  opacity: 0.38;
+  filter: grayscale(0) contrast(1.15);
 }
 
 .card::after {
@@ -695,11 +692,9 @@ body::before {
     right: 0;
     flex-direction: column;
     padding: 0.6rem 0;
-    background: var(--glass);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    background: var(--bg);
     border: var(--border-hard);
-    border-radius: 1.25rem;
+    box-shadow: 5px 5px 0 var(--accent);
   }
   .top-bar.menu-open .menu {
     display: flex;
@@ -715,4 +710,41 @@ body::before {
   .card-preview img {
     height: 240px;
   }
+}
+/* ===== v2 ===== */
+html { scroll-padding-top: 90px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.theme-btn { border-radius: 0; }
+.theme-btn svg { width: 1.3rem; height: 1.3rem; }
+.menu-btn .i-close, .top-bar.menu-open .menu-btn .i-bars { display: none; }
+.top-bar.menu-open .menu-btn .i-close { display: block; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 2.2rem; }
+.hero-actions .btn-secondary { background: var(--accent); color: #070708; }
+.hero-actions .btn-secondary:hover { background: var(--ink); }
+
+.tool img { filter: brightness(0); }
+:root:not([data-theme="light"]) .tool img { filter: brightness(0) invert(1); }
+
+.code-section { border-bottom: var(--border); padding-top: 4rem; }
+.code-section .card-header, .code-section .giant-title { padding: 0 2.5rem; }
+.code-section .giant-title { margin-bottom: 2.5rem; }
+.code-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--border); }
+.code-card { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 2rem 1.5rem 2.5rem; border-right: var(--border); transition: background-color 0.3s var(--ease-out-expo); }
+.code-card:last-child { border-right: none; }
+.code-card:hover { background: var(--surface-hover); }
+.code-card h3 { font: 800 clamp(1.5rem, 2.6vw, 2.2rem)/1 'Syne', sans-serif; letter-spacing: -0.03em; text-transform: uppercase; }
+.code-card p { flex: 1; color: var(--ink-muted); }
+.status { font: 800 0.75rem 'JetBrains Mono', monospace; letter-spacing: 0.08em; padding: 0.25rem 0.6rem; border: var(--border-hard); }
+.status-done { background: var(--accent); color: #070708; border-color: #070708; }
+.status-soon { color: var(--ink-muted); border-style: dashed; }
+.stack { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; font: 700 0.72rem 'JetBrains Mono', monospace; }
+.stack li { border: var(--border); padding: 0.2rem 0.55rem; }
+.is-disabled { opacity: 0.55; box-shadow: none; border-style: dashed; pointer-events: none; }
+
+@media (max-width: 768px) {
+  .code-grid { grid-template-columns: 1fr; }
+  .code-card { border-right: none; border-bottom: var(--border); }
+  .code-card:last-child { border-bottom: none; }
+  .code-section .card-header, .code-section .giant-title { padding: 0 1.25rem; }
 }
